@@ -7,7 +7,8 @@ Projeto da disciplina Métodos Ágeis (Engenharia de Software, 4º C noturno).
 Integrantes: Bruna Caroline Araújo de Oliveira (PO e desenvolvedora) e Rafael de Souza Berloni (Scrum Master e desenvolvedor).
 
 - Site publicado: https://bcarolinewhs.github.io/destrava_time/
-- Board (Notion): ver link no Relatório do Projeto
+- Board (Notion): https://app.notion.com/p/DestravaTime-Scrum-Kanban41bd1ea14cd280a48702fa44371b8a29
+
 
 ## O que o sistema faz (HU-01 a HU-19)
 
