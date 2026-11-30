@@ -1,37 +1,57 @@
 # DestravaTime
 
-Site para registrar e acompanhar **impedimentos** que travam o trabalho de uma equipe.
-Um integrante cadastra o problema, indica quem resolve e a equipe acompanha o status
-(Pendente, Em andamento, Resolvido) até destravar.
+Sistema web para registrar e acompanhar **incidentes** que atrapalham o trabalho de uma equipe.
+O solicitante registra o incidente, a equipe acompanha o status (Pendente, Em andamento, Resolvido) até a resolução e avisa os afetados.
 
 Projeto da disciplina Métodos Ágeis (Engenharia de Software, 4º C noturno).
-Integrantes: Bruna Caroline Araújo de Oliveira e Rafael de Souza Berloni.
+Integrantes: Bruna Caroline Araújo de Oliveira (PO e desenvolvedora) e Rafael de Souza Berloni (Scrum Master e desenvolvedor).
 
-## O que o site faz
+- Site publicado: https://bcarolinewhs.github.io/destrava_time/
+- Board (Notion): ver link no Relatório do Projeto
 
-- Cadastrar, editar e excluir impedimentos (com confirmação ao excluir)
-- Anexar até 3 imagens por impedimento (prints de erro)
-- Atualizar o status direto no cartão
-- Painel com totais por status e barra de proporção
-- Buscar pelo título e filtrar por responsável
+## O que o sistema faz (HU-01 a HU-19)
+
+- Cadastrar, editar e excluir incidentes (com confirmação ao excluir)
+- O incidente nasce **Pendente**; o status só muda depois de criado (cartão ou edição)
+- Dados do solicitante: nome, departamento e e-mail (com validação)
+- Área do incidente, com filtro por área
+- Resumo e descrição detalhada (até 3000 caracteres, com contador)
+- E-mails dos afetados, com validação individual, e botão **Avisar afetados** (abre o programa de e-mail já preenchido)
+- Pop-up com todos os detalhes do incidente
+- Anexar até 3 imagens por incidente
+- Prioridade (Alta, Média, Baixa) e ordenação por prioridade
+- Painel com totais por status; busca por título e filtros
+- Exportar a lista filtrada em CSV ou JSON (com totais por status e prioridade)
+- Os dados ficam no `localStorage` do navegador (chave `destravatime:v1`); nenhum dado vai para servidor
+
+**Fora do escopo desta entrega:** o envio automático de e-mail pelo servidor (HU-20) exige backend e credenciais externas, o que um site estático no GitHub Pages não comporta. Ele voltou para o Product Backlog; no lugar entrou o aviso por `mailto:` (HU-19).
 
 ## Como rodar
 
-Não precisa instalar nada: abra `public/index.html` no navegador.
-Os dados ficam no `localStorage` do navegador (não vão para nenhum servidor).
+Não precisa instalar nada: abra `public/index.html` no navegador, ou acesse o site publicado.
+
+## Testes
+
+Os testes abrem o site num navegador de verdade (Playwright) e conferem os fluxos principais.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
 
 ## Estrutura
 
 | Pasta | Para que serve |
 | --- | --- |
 | `public/` | O site (HTML, CSS e JavaScript) |
-| `scripts/check.js` | Verificação automática usada no CI |
-| `.github/workflows/pages.yml` | Pipeline: verifica e publica no GitHub Pages a cada push na `main` |
-| `docs/` | Guias e evidências do projeto (prints do board, burndown, etc.) |
+| `scripts/` | `check.js`: verificação usada no CI |
+| `tests/` | `e2e.js`: testes automáticos dos fluxos |
+| `docs/` | Guias, BPMN, CFD e evidências do projeto |
+| `.github/workflows/` | `ci.yml` (verificação) e `pages.yml` (verifica e publica no GitHub Pages) |
 
 ## Fluxo de trabalho do time
 
-1. Cada história do board (HU-XX) vira um ou mais commits.
-2. A mensagem do commit começa com o número da história. Exemplo: `HU-09: anexar imagens ao impedimento`.
-3. Todo push na `main` roda a verificação e publica o site.
-4. Pareamento: o commit leva `Co-authored-by` com o nome da outra pessoa.
+1. Cada história do board (HU-XX) vira um ou mais commits, com a mensagem começando pelo card.
+2. Todo push na `main` roda a verificação e publica o site.
+3. Cada integrante commita com a própria conta do GitHub.
